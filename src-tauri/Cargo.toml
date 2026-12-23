@@ -46,6 +46,11 @@ open = "5"
 dotenvy = "0.15"
 tauri-plugin-updater = "2"
 
+# Tests inherit this profile. Keep local builds small without changing releases.
+[profile.dev]
+debug = 0
+incremental = false
+
 [profile.release]
 lto = "thin"
 strip = true

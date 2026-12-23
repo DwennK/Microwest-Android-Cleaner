@@ -23,6 +23,10 @@ npm run tauri dev
 
 ## Tester et construire
 
+Pour limiter l’espace disque utilisé, Cargo ne conserve ni les données de compilation incrémentale ni les symboles de débogage en développement et pendant les tests. Les recompilations peuvent prendre plus de temps. Pour utiliser un débogueur, définissez `CARGO_PROFILE_DEV_DEBUG=2` pour la session (`CARGO_PROFILE_TEST_DEBUG=2` pour les tests).
+
+Après avoir fermé l’application de développement et arrêté les compilations, lancez `npm run clean:dev -- --dry-run` pour estimer l’espace récupérable. Lancez `npm run clean:dev` pour supprimer `src-tauri/target/debug`, y compris les exécutables de test. Cargo le recréera à la prochaine compilation. Les installateurs dans `target/release` sont conservés.
+
 ```powershell
 npm run typecheck
 npm test
